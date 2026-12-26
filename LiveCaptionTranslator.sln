@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2C387A2D-2312-4D50-BE5E-F175303CB307}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiveCaptionTranslator.Core", "src\LiveCaptionTranslator.Core\LiveCaptionTranslator.Core.csproj", "{8EB1D56A-8F23-484B-BD7C-037245CF5DCF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiveCaptionTranslator.Probe", "src\LiveCaptionTranslator.Probe\LiveCaptionTranslator.Probe.csproj", "{4385AA30-F7FD-44A6-BA21-846647DD3C48}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{BC0E054D-93C2-43D7-8D18-C8D80C9FD9EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiveCaptionTranslator.Tests", "tests\LiveCaptionTranslator.Tests\LiveCaptionTranslator.Tests.csproj", "{EEB11EAE-12BB-42B0-A32A-654A4E6B2A38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiveCaptionTranslator.App", "src\LiveCaptionTranslator.App\LiveCaptionTranslator.App.csproj", "{780C7126-662F-4BE2-889E-5F7EA92BF072}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8EB1D56A-8F23-484B-BD7C-037245CF5DCF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EB1D56A-8F23-484B-BD7C-037245CF5DCF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EB1D56A-8F23-484B-BD7C-037245CF5DCF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EB1D56A-8F23-484B-BD7C-037245CF5DCF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4385AA30-F7FD-44A6-BA21-846647DD3C48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4385AA30-F7FD-44A6-BA21-846647DD3C48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4385AA30-F7FD-44A6-BA21-846647DD3C48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4385AA30-F7FD-44A6-BA21-846647DD3C48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEB11EAE-12BB-42B0-A32A-654A4E6B2A38}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEB11EAE-12BB-42B0-A32A-654A4E6B2A38}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEB11EAE-12BB-42B0-A32A-654A4E6B2A38}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEB11EAE-12BB-42B0-A32A-654A4E6B2A38}.Release|Any CPU.Build.0 = Release|Any CPU
+		{780C7126-662F-4BE2-889E-5F7EA92BF072}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{780C7126-662F-4BE2-889E-5F7EA92BF072}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{780C7126-662F-4BE2-889E-5F7EA92BF072}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{780C7126-662F-4BE2-889E-5F7EA92BF072}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8EB1D56A-8F23-484B-BD7C-037245CF5DCF} = {2C387A2D-2312-4D50-BE5E-F175303CB307}
+		{4385AA30-F7FD-44A6-BA21-846647DD3C48} = {2C387A2D-2312-4D50-BE5E-F175303CB307}
+		{EEB11EAE-12BB-42B0-A32A-654A4E6B2A38} = {BC0E054D-93C2-43D7-8D18-C8D80C9FD9EB}
+		{780C7126-662F-4BE2-889E-5F7EA92BF072} = {2C387A2D-2312-4D50-BE5E-F175303CB307}
+	EndGlobalSection
+EndGlobal

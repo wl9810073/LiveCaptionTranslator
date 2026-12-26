@@ -1,0 +1,15 @@
+Windows 实时字幕翻译器（精简运行版）
+
+需要：
+1. 64 位 Windows 11，系统实时字幕可用（Win + Ctrl + L）。
+2. Microsoft .NET 8 Desktop Runtime（x64）。
+3. 在线翻译：能联网访问 B 站接口，不需要密钥。
+4. 本地模型：安装 Ollama 后运行 ollama pull qwen3:8b。
+
+使用：
+双击“启动翻译器.vbs”。程序在后台运行，右下角托盘有图标。
+第一次启动后会登记登录自启动：以后重启登录就在后台待命，打开系统实时字幕就会出现。
+再次手动启动不会弹对话框（已运行时会直接退出）。
+选“本地模型”会自动在后台启动 Ollama 并加载 qwen3:8b，加载时浮窗显示“正在加载本地模型…”；切回在线会自动卸载模型。
+浮窗右上角齿轮里可选在线/本地、字幕语言等；X 退出。
+设置保存在 %LocalAppData%\LiveCaptionTranslator\settings.json。

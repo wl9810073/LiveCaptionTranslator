@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- This is an offline, local-only tool. Skipping the vulnerability feed also
+         avoids NuGet trying to write its cache outside the workspace. -->
+    <NuGetAudit>false</NuGetAudit>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>
