@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "LiveCaptionTranslator/1.0.0": {
+        "dependencies": {
+          "LiveCaptionTranslator.Core": "1.0.0"
+        },
+        "runtime": {
+          "LiveCaptionTranslator.dll": {}
+        }
+      },
+      "LiveCaptionTranslator.Core/1.0.0": {
+        "runtime": {
+          "LiveCaptionTranslator.Core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LiveCaptionTranslator/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LiveCaptionTranslator.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
