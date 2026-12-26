@@ -1,6 +1,6 @@
 # Windows 实时字幕翻译器（v2.7）
 
-Windows 11 的实时辅助字幕负责听写，本程序把稳定句翻译成简体中文，显示在一个可拖动、可缩放的深色浮窗里。默认用 B 站免费的 Index-Translate 在线接口（不用密钥，**字幕会发送给 B 站**）；在浮窗齿轮里可以切到本机 Ollama 的 `qwen3:8b`，本地不上传，但会用显卡。
+Windows 11 的实时辅助字幕负责听写，本程序把稳定句翻译成简体中文，显示在一个可拖动、可缩放的深色浮窗里。默认使用免费公开的在线翻译接口（无需密钥，**字幕会发送给第三方在线服务**）；在浮窗齿轮里可以切到本机 Ollama 的 `qwen3:8b`，本地不上传，但会用显卡。
 
 ![无边框浮窗（等待字幕）](docs/v2-overlay.png)
 
@@ -8,7 +8,7 @@ Windows 11 的实时辅助字幕负责听写，本程序把稳定句翻译成简
 
 - **跟随系统实时字幕**：Windows 实时字幕开着就显示中文浮窗（暂时没说话时显示“等待字幕…”）；系统实时字幕关掉就自动隐藏并停止翻译，程序留在托盘，重新打开系统实时字幕会自动恢复。
 - **翻译模型二选一**：
-  - **在线（默认）**：B 站 Index-Translate 免费公开接口，四种源语言都能用，一般 1 秒左右出结果，不用装模型。
+  - **在线（默认）**：免费公开在线翻译接口，四种源语言都能用，一般 1 秒左右出结果，不用装模型。
   - **本地**：本机 Ollama `qwen3:8b`，流式出中文，带最近 3 组原文/译文作为上下文。切到本地、启动时已选本地或打开实时字幕时，会自动在后台启动 Ollama 服务（只启动 `ollama.exe serve`，不弹 Ollama 聊天窗口）、等接口就绪后加载模型；加载期间浮窗显示“正在加载本地模型…”，完成后回到“等待字幕…”。第一次冷启动约 15–20 秒，之后短句通常一两秒内出中文。切回在线、关掉实时字幕或退出时卸载并释放显存，Ollama 服务本身保持运行。
 - **四种源语言 → 简体中文**：英语（默认）、日语、德语、俄语。目标固定是简体中文。切语言会取消正在进行的翻译、清空旧历史和上下文。
 - **可交互的无痕浮窗**：无系统标题栏、无可见描边、无可见缩放手柄；只保留圆角半透明深色卡片，四边四角仍可透明拖动缩放。置顶、不抢焦点，**不再鼠标穿透**，会挡住它矩形范围内的点击。按住正文可以拖动；宽度变窄时文字自动换行。
@@ -26,6 +26,21 @@ Windows 11 的实时辅助字幕负责听写，本程序把稳定句翻译成简
 旧的单独设置窗口、位置下拉、全局热键和游戏模式都已删除；所有选项都在浮窗的齿轮里。
 
 ![齿轮选项面板](docs/v2-options.png)
+
+## 运行环境与依赖
+
+| 项 | 要求 | 说明 |
+|---|---|---|
+| 操作系统 | 64 位 Windows 11 | 必须支持系统实时字幕（`Win + Ctrl + L`）；英/日/德/俄需安装对应识别语言包 |
+| 运行时 | Microsoft .NET 8 Desktop Runtime（x64） | 运行必需；`dotnet --list-runtimes` 应含 `Microsoft.WindowsDesktop.App 8.x` |
+| 系统组件 | UI Automation、WPF、WinForms、`wscript.exe`、`user32.dll` | Windows 自带；用于读实时字幕、浮窗、托盘与隐藏启动 |
+| 网络（默认在线模式） | 可访问在线翻译接口 | 无需账号/密钥；字幕会发送给第三方在线服务 |
+| 本地模型（可选） | Ollama + `qwen3:8b` | 约 5.2 GB 磁盘，实测显存约 5.3–5.7 GB；程序按标准安装位置自动启动 `ollama.exe serve` |
+| 编译（仅从源码构建） | .NET 8 SDK 或 Visual Studio 2022 | 测试项目引用 xunit 2.4.2（NuGet 拉取）；程序本身无第三方运行时依赖 |
+| 自启动 | 当前用户 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | 无需管理员权限；可在任务管理器「启动应用」禁用 |
+| 数据位置 | `%LocalAppData%\LiveCaptionTranslator\` | `settings.json`、`logs\app.log`；不保存字幕记录 |
+
+已知限制：依赖 Windows 实时字幕的无障碍结构（`CaptionsTextBlock`），系统大版本更新若改变该结构需同步更新读取逻辑。
 
 ## 怎么用
 
@@ -62,7 +77,7 @@ Windows 11 的实时辅助字幕负责听写，本程序把稳定句翻译成简
 
 1. 目标电脑是 64 位 Windows 11，先用 `Win + Ctrl + L` 确认系统实时字幕能打开；需要日语、德语、俄语就装对应语言包。
 2. 安装 **Microsoft .NET 8 Desktop Runtime（x64）**。装完在命令行运行 `dotnet --list-runtimes`，应能看到 `Microsoft.WindowsDesktop.App 8.x`。
-3. 在线模式不用再装别的，只要能访问 B 站接口；不需要密钥。
+3. 在线模式不用再装别的，只要能联网访问在线翻译接口；不需要密钥。
 4. 只有用本地模型才装 Ollama，然后运行 `ollama pull qwen3:8b`（约 5.2 GB，实测显存占用约 5.3–5.7 GB）。
 5. 把这台电脑的 `release\` 文件夹复制过去，双击里面的 `启动翻译器.vbs` 即可；第一次启动会登记那台电脑的登录自启动。不需要复制 `.dotnet-sdk`、`.nuget-packages`、`src` 或 `tools`。
 6. 想沿用设置，复制 `%LocalAppData%\LiveCaptionTranslator\settings.json` 到新电脑同一位置即可；不拷就是默认在线/英语。
@@ -116,7 +131,7 @@ tools\probe.cmd --once "Hello everyone, welcome to the show." --unload-after
 | `src/LiveCaptionTranslator.Core/LiveCaptionsReader.cs` | 找实时字幕窗口、读文本；区分“窗口开着但暂时没文字”和“窗口不存在” |
 | `src/LiveCaptionTranslator.Core/CaptionStabilizer.cs` | 字符级锚点对齐、稳定句切分 |
 | `src/LiveCaptionTranslator.Core/SourceLanguage.cs` | 四种源语言目录和显示名 |
-| `src/LiveCaptionTranslator.Core/BilibiliTranslator.cs` | B 站在线翻译客户端 |
+| `src/LiveCaptionTranslator.Core/`（在线翻译客户端） | 在线翻译接口实现 |
 | `src/LiveCaptionTranslator.Core/OllamaTranslator.cs` | 本机 Ollama 流式翻译、自动启动后台服务、加载/卸载模型 |
 | `src/LiveCaptionTranslator.Core/ITranslator.cs` | 在线/本地共用的最小翻译接口 |
 | `src/LiveCaptionTranslator.App/OverlayWindow.xaml(.cs)` | 浮窗、拖动、八向缩放、历史、齿轮选项面板 |
@@ -162,12 +177,12 @@ tools\probe.cmd --once "Hello everyone, welcome to the show." --unload-after
 ## 还没验证 / 已知限制
 
 - 日语、德语、俄语只用固定快照验证了切句去重，用固定句子验证了在线和本地翻译接口；**真实 Windows 实时字幕的日语/德语/俄语识别**还需要对应语言包，尚未端到端实测。日语长句的改词重复已用字符级锚点修好，但真机识别标点仍可能有差异。
-- B 站是免费公开接口，没有可用性保证，也可能改地址或限流；只支持一次整句返回，不做流式。中文质量以实际接口为准。
+- 在线接口是免费公开服务，没有可用性保证，也可能改地址或限流；只支持一次整句返回，不做流式。中文质量以实际接口为准。
 - 日语/德语/俄语的真实字幕需要 Windows 语言包和对应识别语言；本程序不会自动改 Windows 实时字幕语言。
 - 浮窗覆盖的矩形范围会挡住鼠标点击（这是“不再穿透”的预期）；不支持滚轮滚动历史和选择文字，想看更多把窗口拉高。
 - 依赖实时字幕窗口的无障碍结构；系统大版本更新后如果 `CaptionsTextBlock` 结构变了，可能只能在窗口开着时显示等待，需要更新读取逻辑。
 - 八向缩放的代码都在，实际鼠标只测了右下角和左上角；其他方向是同一套 Thumb 逻辑，未逐个实拖。旋转、吸附、多屏负坐标摆放也未专门测。
-- 在线模式下字幕文字会发给 B 站；介意就用齿轮切本地。程序本身不保存字幕记录。
+- 在线模式下字幕文字会发送给第三方在线服务；介意就用齿轮切本地。程序本身不保存字幕记录。
 - 清屏取消“正在翻译的那一句”的时机逻辑已写在后台，但没有用慢模型刻意卡在半句翻译时点它来实测；清屏不修改 Windows 实时字幕窗口，那份系统听写仍会保留。
 - 精简运行版是框架依赖发行，目标电脑必须先装 .NET 8 Desktop Runtime；没有做自包含单文件发行（会把上百 MB 的运行时也包进来），也没在第二台真机上测试过依赖安装。
 - 自启动是靠当前用户的 Windows 登录启动项实现的，**没有实际重启这台电脑验证**（用启动项里的命令、在实时字幕关闭的状态下模拟了登录启动）。如果安全软件禁用了启动项，需要在启动项管理里允许；移动文件夹后要手动启动一次才会更新指向。
