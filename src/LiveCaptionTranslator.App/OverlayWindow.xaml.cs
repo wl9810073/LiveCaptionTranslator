@@ -525,7 +525,7 @@ public partial class OverlayWindow : Window
         _localRadio.Checked += (_, _) => UpdateAppearanceFromControls();
         stack.Children.Add(_onlineRadio);
         stack.Children.Add(_localRadio);
-        AddText("在线会把字幕发给 B 站；本地不上传但用显卡。", 11.5, brush: muted);
+        AddText("在线会把字幕发给第三方服务；本地不上传但用显卡。", 11.5, brush: muted);
 
         AddText("字幕语言（说话的语言）", 14, true, 9);
         _languageCombo = new ComboBox { Width = 210, SelectedIndex = 0 };

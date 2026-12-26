@@ -131,7 +131,7 @@ tools\probe.cmd --once "Hello everyone, welcome to the show." --unload-after
 | `src/LiveCaptionTranslator.Core/LiveCaptionsReader.cs` | 找实时字幕窗口、读文本；区分“窗口开着但暂时没文字”和“窗口不存在” |
 | `src/LiveCaptionTranslator.Core/CaptionStabilizer.cs` | 字符级锚点对齐、稳定句切分 |
 | `src/LiveCaptionTranslator.Core/SourceLanguage.cs` | 四种源语言目录和显示名 |
-| `src/LiveCaptionTranslator.Core/`（在线翻译客户端） | 在线翻译接口实现 |
+| `src/LiveCaptionTranslator.Core/OnlineTranslator.cs` | 在线翻译客户端（默认端点可用 `LCT_ONLINE_ENDPOINT` 覆盖） |
 | `src/LiveCaptionTranslator.Core/OllamaTranslator.cs` | 本机 Ollama 流式翻译、自动启动后台服务、加载/卸载模型 |
 | `src/LiveCaptionTranslator.Core/ITranslator.cs` | 在线/本地共用的最小翻译接口 |
 | `src/LiveCaptionTranslator.App/OverlayWindow.xaml(.cs)` | 浮窗、拖动、八向缩放、历史、齿轮选项面板 |

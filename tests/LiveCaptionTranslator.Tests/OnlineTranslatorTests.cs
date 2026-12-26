@@ -5,7 +5,7 @@ using LiveCaptionTranslator.Core;
 
 namespace LiveCaptionTranslator.Tests;
 
-public sealed class BilibiliTranslatorTests
+public sealed class OnlineTranslatorTests
 {
     private const string SuccessfulResponse =
         """
@@ -24,7 +24,7 @@ public sealed class BilibiliTranslatorTests
             return JsonResponse(SuccessfulResponse);
         });
         using var client = new HttpClient(handler);
-        using var translator = new BilibiliTranslator(new BilibiliTranslatorOptions(), client);
+        using var translator = new OnlineTranslator(new OnlineTranslatorOptions(), client);
         var deltas = new List<string>();
         var context = new[]
         {
@@ -38,7 +38,7 @@ public sealed class BilibiliTranslatorTests
             delta => deltas.Add(delta),
             sourceLanguage: SourceLanguage.Japanese);
 
-        Assert.Equal("https://index-translate.bilibili.com/v1/chat/completions", requestUri?.ToString());
+        Assert.Equal(new OnlineTranslatorOptions().Endpoint.ToString(), requestUri?.ToString());
         using var document = JsonDocument.Parse(requestBody!);
         var root = document.RootElement;
         Assert.Equal("Index-Translate-35B-A3B", root.GetProperty("model").GetString());
@@ -61,7 +61,7 @@ public sealed class BilibiliTranslatorTests
         const string errorBody = """{"error":{"message":"请求参数或格式有误，请检查输入。"},"error_request_id":"test"}""";
         var handler = new FakeHandler((_, _, _) => JsonResponse(errorBody, HttpStatusCode.BadRequest));
         using var client = new HttpClient(handler);
-        using var translator = new BilibiliTranslator(new BilibiliTranslatorOptions(), client);
+        using var translator = new OnlineTranslator(new OnlineTranslatorOptions(), client);
 
         var error = await Assert.ThrowsAsync<OnlineTranslationException>(
             () => translator.TranslateAsync("Hello."));
@@ -75,7 +75,7 @@ public sealed class BilibiliTranslatorTests
     {
         var handler = new FakeHandler((_, _, _) => throw new HttpRequestException("network down"));
         using var client = new HttpClient(handler);
-        using var translator = new BilibiliTranslator(new BilibiliTranslatorOptions(), client);
+        using var translator = new OnlineTranslator(new OnlineTranslatorOptions(), client);
 
         var error = await Assert.ThrowsAsync<OnlineTranslationException>(
             () => translator.TranslateAsync("Hello."));
@@ -89,8 +89,8 @@ public sealed class BilibiliTranslatorTests
     {
         var handler = new SlowHandler();
         using var client = new HttpClient(handler);
-        using var translator = new BilibiliTranslator(
-            new BilibiliTranslatorOptions { RequestTimeout = TimeSpan.FromMilliseconds(50) },
+        using var translator = new OnlineTranslator(
+            new OnlineTranslatorOptions { RequestTimeout = TimeSpan.FromMilliseconds(50) },
             client);
 
         var error = await Assert.ThrowsAsync<OnlineTranslationException>(

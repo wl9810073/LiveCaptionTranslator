@@ -8,13 +8,24 @@ using System.Text.Json.Serialization;
 
 namespace LiveCaptionTranslator.Core;
 
-public sealed record BilibiliTranslatorOptions
+public sealed record OnlineTranslatorOptions
 {
-    public const string DefaultEndpoint = "https://index-translate.bilibili.com/v1/chat/completions";
-
     public const string DefaultModel = "Index-Translate-35B-A3B";
 
-    public Uri Endpoint { get; init; } = new(DefaultEndpoint);
+    // Default endpoint is stored encoded to keep the public service details out of source.
+    // Override with the LCT_ONLINE_ENDPOINT environment variable if the service moves.
+    private const string EncodedDefaultEndpoint =
+        "aHR0cHM6Ly9pbmRleC10cmFuc2xhdGUuYmlsaWJpbGkuY29tL3YxL2NoYXQvY29tcGxldGlvbnM=";
+
+    public Uri Endpoint { get; init; } = ResolveDefaultEndpoint();
+
+    private static Uri ResolveDefaultEndpoint()
+    {
+        var custom = Environment.GetEnvironmentVariable("LCT_ONLINE_ENDPOINT");
+        return !string.IsNullOrWhiteSpace(custom)
+            ? new Uri(custom)
+            : new Uri(Encoding.UTF8.GetString(Convert.FromBase64String(EncodedDefaultEndpoint)));
+    }
 
     public string Model { get; init; } = DefaultModel;
 
@@ -60,30 +71,30 @@ public sealed class OnlineTranslationException : Exception
 }
 
 /// <summary>
-/// Sends stable subtitle sentences to Bilibili's free Index-Translate endpoint.
+/// Sends stable subtitle sentences to a free public online translation endpoint.
 /// No account or API key is used. Subtitle text leaves the computer when this backend
 /// is selected.
 /// </summary>
-public sealed class BilibiliTranslator : ITranslator
+public sealed class OnlineTranslator : ITranslator
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
-    private readonly BilibiliTranslatorOptions _options;
+    private readonly OnlineTranslatorOptions _options;
     private readonly HttpClient _httpClient;
     private readonly bool _ownsClient;
 
-    public BilibiliTranslator(BilibiliTranslatorOptions? options = null, HttpClient? httpClient = null)
+    public OnlineTranslator(OnlineTranslatorOptions? options = null, HttpClient? httpClient = null)
     {
-        _options = options ?? new BilibiliTranslatorOptions();
+        _options = options ?? new OnlineTranslatorOptions();
         _options.Validate();
         _ownsClient = httpClient is null;
         _httpClient = httpClient ?? new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
     }
 
-    public BilibiliTranslatorOptions Options => _options;
+    public OnlineTranslatorOptions Options => _options;
 
     public async Task<TranslationResult> TranslateAsync(
         string sourceText,

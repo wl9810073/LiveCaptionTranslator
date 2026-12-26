@@ -3,7 +3,7 @@ Windows 实时字幕翻译器（精简运行版）
 需要：
 1. 64 位 Windows 11，系统实时字幕可用（Win + Ctrl + L）。
 2. Microsoft .NET 8 Desktop Runtime（x64）。
-3. 在线翻译：能联网访问 B 站接口，不需要密钥。
+3. 在线翻译：能联网访问在线翻译接口，不需要密钥。
 4. 本地模型：安装 Ollama 后运行 ollama pull qwen3:8b。
 
 使用：

@@ -63,7 +63,7 @@ public partial class App : System.Windows.Application
         _overlay.ClearScreenRequested += OnClearScreenRequested;
 
         _controller = new TranslationController(
-            new BilibiliTranslator(),
+            new OnlineTranslator(),
             new OllamaTranslator(),
             _settings.TranslationBackend,
             _settings.SourceLanguage);
